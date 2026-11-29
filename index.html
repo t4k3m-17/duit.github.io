@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="duit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1512" media="(prefers-color-scheme: dark)">
+<title>duit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>duit<span>.</span></h1>
+      <p class="slogan">duit, do it responsibly</p>
+      <p class="by">built by takem</p>
+    </div>
+    <div class="icons">
+      <button id="hide" type="button">Hide</button>
+      <button id="openSettings" type="button">Settings</button>
+    </div>
+  </header>
+
+  <p id="install" class="notice" hidden><b>Add duit to your Home Screen first.</b> In Safari tap Share, then Add to Home Screen (keep “Open as Web App” on). Safari and the Home Screen app keep separate data.</p>
+  <p id="warn" class="notice bad" role="alert" hidden></p>
+
+  <nav class="month">
+    <button id="prev" type="button" aria-label="Previous month">‹</button>
+    <h2 id="monthName"></h2>
+    <button id="next" type="button" aria-label="Next month">›</button>
+  </nav>
+
+  <section class="card hero">
+    <small>Left this month</small>
+    <div id="net" class="big money"></div>
+    <div class="split">
+      <div><small>Money in</small><div id="inc" class="money in"></div></div>
+      <div><small>Money out</small><div id="exp" class="money"></div></div>
+    </div>
+    <div id="budgetBox" hidden>
+      <progress id="bar" max="100" value="0"></progress>
+      <small id="budgetText" class="money"></small>
+    </div>
+    <small class="all">All-time balance <span id="total" class="money"></span></small>
+  </section>
+
+  <section id="catsBox" class="card"><h3>Where it went</h3><div id="cats"></div></section>
+  <section class="card"><h3>Entries</h3><div id="list"></div></section>
+</main>
+
+<button id="add" type="button">+ Add</button>
+
+<dialog id="entry">
+  <form id="entryForm" novalidate>
+    <h3 id="entryTitle">New entry</h3>
+    <div class="seg">
+      <label><input type="radio" name="type" value="out" checked><span>Money out</span></label>
+      <label><input type="radio" name="type" value="in"><span>Money in</span></label>
+    </div>
+    <label>Amount<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+    <label>Category<select id="category"></select></label>
+    <label>Note<input id="note" maxlength="100" autocomplete="off" placeholder="Optional"></label>
+    <label>Date<input id="date" type="date"></label>
+    <p id="entryError" class="error" role="alert"></p>
+    <button class="primary" type="submit">Save</button>
+    <button id="del" class="danger" type="button">Delete entry</button>
+    <button data-close type="button">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="settings">
+  <h3>Settings</h3>
+  <label>Currency<select id="currency"></select></label>
+  <label>Monthly spending budget<input id="budget" inputmode="decimal" autocomplete="off" placeholder="No budget"></label>
+  <h4>Control Centre quick adds</h4>
+  <button id="quickBtn" type="button">Import duit-inbox.txt</button>
+  <input id="quickFile" type="file" accept=".txt,text/plain" hidden>
+  <h4>Backup</h4>
+  <p class="hint" id="lastBackup"></p>
+  <button id="backup" type="button">Save backup</button>
+  <button id="restoreBtn" type="button">Restore from backup</button>
+  <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+  <button id="csv" type="button">Export spreadsheet (CSV)</button>
+  <h4>Privacy</h4>
+  <p class="hint">Your entries are stored only on this device. duit has no account, tracking or server database. Backup files are not encrypted, so keep them somewhere private.</p>
+  <button id="wipe" class="danger" type="button">Erase all data</button>
+  <button class="primary" data-close type="button">Done</button>
+  <p class="by center">built by takem</p>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
